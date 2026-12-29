@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingBottom="12dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="GÖZCÜ"
+                    android:textColor="@color/text_primary"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStatusBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="#1E293B"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:text="BEKLEME MODU"
+                    android:textColor="#38BDF8"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Camera Preview / Media Slot Card -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:background="@color/card_dark">
+
+                <TextureView
+                    android:id="@+id/cameraTextureView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <ImageView
+                    android:id="@+id/ivCustomMedia"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
+
+                <VideoView
+                    android:id="@+id/vvCustomMedia"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvMotionIndicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|start"
+                    android:layout_margin="10dp"
+                    android:background="#AA000000"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"
+                    android:text="KAMERA İZLİYOR"
+                    android:textColor="#4ADE80"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
+            <!-- Status / Info Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@color/card_dark"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/tvStatusDetail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Sistem hazır. Alarm devre dışı."
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvConfigSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Çıkış: 45 sn | Giriş: 30 sn | Telegram: Kapalı"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Primary Actions -->
+            <Button
+                android:id="@+id/btnArm"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="@color/accent_green"
+                android:text="AKTİF ET"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnSleep"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#1E293B"
+                    android:text="UYKU / KARART"
+                    android:textColor="#F8FAFC" />
+
+                <Button
+                    android:id="@+id/btnSwitchCamera"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#1E293B"
+                    android:text="ÖN / ARKA"
+                    android:textColor="#F8FAFC" />
+            </LinearLayout>
+
+            <!-- Bottom Navigation -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnHistory"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#0F172A"
+                    android:text="GEÇMİŞ"
+                    android:textColor="#94A3B8" />
+
+                <Button
+                    android:id="@+id/btnSettings"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#0F172A"
+                    android:text="AYARLAR"
+                    android:textColor="#94A3B8" />
+
+                <Button
+                    android:id="@+id/btnTestSiren"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#0F172A"
+                    android:text="TEST"
+                    android:textColor="#94A3B8" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- PIN / Countdown Overlay -->
+    <LinearLayout
+        android:id="@+id/pinOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#EE0B1118"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvPinTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="HAREKET ALGILANDI"
+            android:textColor="#F87171"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvCountdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="00:30"
+            android:textColor="#FFFFFF"
+            android:textSize="48sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvPinDots"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="12dp"
+            android:letterSpacing="0.35"
+            android:text="_ _ _ _"
+            android:textColor="#38BDF8"
+            android:textSize="28sp" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="3">
+
+            <Button android:id="@+id/btnK1" android:layout_width="0dp" android:layout_height="56dp" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="1" />
+            <Button android:id="@+id/btnK2" android:layout_width="0dp" android:layout_height="56dp" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="2" />
+            <Button android:id="@+id/btnK3" android:layout_width="0dp" android:layout_height="56dp" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="3" />
+            <Button android:id="@+id/btnK4" android:layout_width="0dp" android:layout_height="56dp" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="4" />
+            <Button android:id="@+id/btnK5" android:layout_width="0dp" android:layout_height="56dp" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="5" />
+            <Button android:id="@+id/btnK6" android:layout_width="0dp" android:layout_height="56dp" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="6" />
+            <Button android:id="@+id/btnK7" android:layout_width="0dp" android:layout_height="56dp" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="7" />
+            <Button android:id="@+id/btnK8" android:layout_width="0dp" android:layout_height="56dp" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="8" />
+            <Button android:id="@+id/btnK9" android:layout_width="0dp" android:layout_height="56dp" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="9" />
+            <Button android:id="@+id/btnKClear" android:layout_width="0dp" android:layout_height="56dp" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="SIL" />
+            <Button android:id="@+id/btnK0" android:layout_width="0dp" android:layout_height="56dp" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="0" />
+            <Button android:id="@+id/btnKBack" android:layout_width="0dp" android:layout_height="56dp" android:layout_columnWeight="1" android:layout_margin="4dp" android:text="&lt;-" />
+        </GridLayout>
+    </LinearLayout>
+
+    <!-- Pure Black Screen Cover (keeps camera analysis alive) -->
+    <View
+        android:id="@+id/blackOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/pure_black"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone" />
+</FrameLayout>
